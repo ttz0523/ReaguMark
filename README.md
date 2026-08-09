@@ -4,6 +4,8 @@ ReaguMark is a resolution-agnostic image watermark training, validation, and eva
 This public release contains the core model, reproducible command-line workflows, an Identity-only
 noise interface, and one curated pair of pretrained checkpoints.
 
+The ReaguMark paper has been published in **IEEE Transactions on Multimedia (TMM)**.
+
 ## Release scope
 
 - End-to-end training and validation with variable output scales.

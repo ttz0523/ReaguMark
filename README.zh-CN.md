@@ -3,6 +3,8 @@
 本仓库是 ReaguMark 的精简发布版，只包含训练、验证、测试框架，`Identity` 噪声层，以及一组
 经过筛选的预训练权重。数据集、实验输出图、跨设备实拍图、日志和私有噪声实现均未包含。
 
+ReaguMark 论文已发表于 **IEEE Transactions on Multimedia（TMM）**。
+
 ## 环境安装
 
 ```bash
