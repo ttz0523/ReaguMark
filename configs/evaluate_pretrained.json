@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "device": "auto",
+  "input": "datasets/reagumark/test",
+  "output": "outputs/evaluation",
+  "checkpoint": "pretrained/EC.pth",
+  "image_height": 128,
+  "image_width": 128,
+  "message_length": 30,
+  "strength": 1.0,
+  "query_chunk_size": 3000,
+  "noise": "identity"
+}

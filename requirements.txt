@@ -1,0 +1,8 @@
+torch>=2.1
+torchvision>=0.16
+kornia>=0.6.9
+lpips>=0.1.4
+pytorch-msssim>=1.0.0
+numpy>=1.23
+Pillow>=9.0
+tqdm>=4.65

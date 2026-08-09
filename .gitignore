@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+
+datasets/
+outputs/
+results/
+runs/
+*.log
+
+# Keep only the curated pretrained checkpoints under version control.
+*.pth
+*.pt
+*.ckpt
+!pretrained/EC.pth
+!pretrained/D.pth

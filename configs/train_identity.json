@@ -1,0 +1,35 @@
+{
+  "seed": 42,
+  "device": "auto",
+  "data": {
+    "root": "datasets/reagumark",
+    "train_subdir": "train",
+    "validation_subdir": "validation",
+    "num_workers": 4
+  },
+  "model": {
+    "image_height": 128,
+    "image_width": 128,
+    "message_length": 30,
+    "scale_min": 1.0,
+    "scale_max": 2.0,
+    "validation_height": 256,
+    "validation_width": 256,
+    "noise": "identity"
+  },
+  "training": {
+    "epochs": 150,
+    "batch_size": 1,
+    "learning_rate": 0.0001,
+    "output_dir": "outputs",
+    "resume_encoder_decoder": null,
+    "resume_discriminator": null,
+    "validation_max_images": 10,
+    "preview_images": 4,
+    "discriminator_weight": 0.0001,
+    "image_mse_weight": 1.0,
+    "image_msssim_weight": 1.0,
+    "image_lpips_weight": 5.0,
+    "message_weight": 10.0
+  }
+}

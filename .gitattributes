@@ -1,0 +1,6 @@
+*.pth binary
+*.pt binary
+*.ckpt binary
+*.png binary
+*.jpg binary
+*.jpeg binary
