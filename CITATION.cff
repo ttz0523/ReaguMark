@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use ReaguMark, please cite the paper below."
+title: "ReaguMark"
+type: software
+authors:
+  - family-names: "Wu"
+    given-names: "Yufeng"
+  - family-names: "Liao"
+    given-names: "Xin"
+  - family-names: "Wang"
+    given-names: "Baowei"
+  - family-names: "Fang"
+    given-names: "Han"
+  - family-names: "Wang"
+    given-names: "Guiling"
+repository-code: "https://github.com/ttz0523/ReaguMark"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Wu"
+      given-names: "Yufeng"
+    - family-names: "Liao"
+      given-names: "Xin"
+    - family-names: "Wang"
+      given-names: "Baowei"
+    - family-names: "Fang"
+      given-names: "Han"
+    - family-names: "Wang"
+      given-names: "Guiling"
+  title: "ReaguMark: A Resolution-Agnostic Unified Watermarking Framework for Screen-Camera Distortion Resistance"
+  journal: "IEEE Transactions on Multimedia"
+  year: 2026
