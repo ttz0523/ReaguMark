@@ -15,6 +15,7 @@ datasets/
 outputs/
 results/
 runs/
+tmp/
 *.log
 
 # Keep only the curated pretrained checkpoints under version control.
