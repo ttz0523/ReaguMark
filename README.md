@@ -1,17 +1,32 @@
 # ReaguMark
 
 ReaguMark is a resolution-agnostic image watermark training, validation, and evaluation framework.
-This public release contains the core model, reproducible command-line workflows, an Identity-only
-noise interface, and one curated pair of pretrained checkpoints.
+This public release contains the core model, reproducible command-line workflows, and one curated
+pair of pretrained checkpoints.
 
-The ReaguMark paper has been published in **IEEE Transactions on Multimedia (TMM)**.
+## Publication
+
+**ReaguMark: A Resolution-Agnostic Unified Watermarking Framework for Screen-Camera Distortion
+Resistance**<br>
+Yufeng Wu, Xin Liao, Baowei Wang, Han Fang, and Guiling Wang<br>
+*IEEE Transactions on Multimedia*, 2026
+
+```bibtex
+@article{wu2026reagumark,
+  author  = {Yufeng Wu and Xin Liao and Baowei Wang and Han Fang and Guiling Wang},
+  title   = {ReaguMark: A Resolution-Agnostic Unified Watermarking Framework for Screen-Camera Distortion Resistance},
+  journal = {IEEE Transactions on Multimedia},
+  year    = {2026}
+}
+```
+
+GitHub also exposes the same metadata through [CITATION.cff](CITATION.cff).
 
 ## Release scope
 
 - End-to-end training and validation with variable output scales.
 - Pretrained encoder/LIIF/decoder and discriminator weights.
 - Resolution-agnostic evaluation with memory-bounded LIIF queries.
-- `Identity` as the only available and default noise layer.
 - No datasets, generated results, experiment logs, cross-device photographs, or private distortion
   implementation.
 
@@ -21,7 +36,7 @@ Python 3.9 or newer is required. A CUDA-capable GPU is strongly recommended for 
 high-resolution evaluation.
 
 ```bash
-git clone https://github.com/OWNER/ReaguMark.git
+git clone https://github.com/ttz0523/ReaguMark.git
 cd ReaguMark
 python -m venv .venv
 # Activate the environment for your operating system, then install:
@@ -54,8 +69,7 @@ validation uses the configured fixed resolution.
 
 ## Training and validation
 
-The checked-in configuration uses a 128 × 128 base image, 30-bit messages, scales from 1× to 2×,
-and Identity noise.
+The checked-in configuration uses a 128 × 128 base image, 30-bit messages, and scales from 1× to 2×.
 
 ```bash
 python train.py --config configs/train_identity.json
@@ -87,8 +101,7 @@ python evaluate.py \
   --output outputs/evaluation
 ```
 
-The command writes watermarked PNG files, per-image metrics, and an aggregate summary. Identity is
-applied after embedding, so the noised image is exactly the watermarked image. Reduce
+The command writes watermarked PNG files, per-image metrics, and an aggregate summary. Reduce
 `query_chunk_size` in the evaluation configuration if GPU memory is limited.
 
 ## Checkpoints
@@ -103,8 +116,8 @@ test suite. File sizes and SHA-256 checksums are recorded in [PRETRAINED.md](PRE
 python -m unittest discover -s tests -v
 ```
 
-The tests verify that Identity is the only accepted noise layer and that both released checkpoints
-load with exact key and tensor-shape matching.
+The tests verify the public distortion interface and ensure that both released checkpoints load with
+exact key and tensor-shape matching.
 
 ## Repository structure
 
@@ -113,7 +126,7 @@ configs/              Reproducible JSON configurations
 pretrained/           Curated EC and discriminator checkpoints
 reagumark/data.py     Training and validation datasets
 reagumark/models/     Encoder, LIIF, decoder, and discriminator
-reagumark/noise.py    Identity-only public noise interface
+reagumark/noise.py    Minimal public distortion interface
 reagumark/training.py Training and validation engine
 reagumark/evaluation.py Pretrained evaluation workflow
 tests/                Compatibility and scope tests
@@ -121,7 +134,6 @@ tests/                Compatibility and scope tests
 
 ## Notes
 
-- The public API deliberately rejects every noise name except `identity`.
 - Dataset and output directories are ignored by Git to prevent accidental publication.
 - This repository does not include a software license. All rights remain with the copyright owner
   unless a license is added explicitly.
