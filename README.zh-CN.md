@@ -1,9 +1,16 @@
 # ReaguMark 中文说明
 
-本仓库是 ReaguMark 的精简发布版，只包含训练、验证、测试框架，`Identity` 噪声层，以及一组
-经过筛选的预训练权重。数据集、实验输出图、跨设备实拍图、日志和私有噪声实现均未包含。
+本仓库是 ReaguMark 的精简发布版，包含训练、验证、测试框架和一组经过筛选的预训练权重。
+数据集、实验输出图、跨设备实拍图、日志和私有噪声实现均未包含。
 
-ReaguMark 论文已发表于 **IEEE Transactions on Multimedia（TMM）**。
+## 论文
+
+**ReaguMark: A Resolution-Agnostic Unified Watermarking Framework for Screen-Camera Distortion
+Resistance**<br>
+Yufeng Wu、Xin Liao、Baowei Wang、Han Fang、Guiling Wang<br>
+发表于 *IEEE Transactions on Multimedia*，2026
+
+规范引用信息见英文 [README.md](README.md) 和 [CITATION.cff](CITATION.cff)。
 
 ## 环境安装
 
@@ -32,8 +39,8 @@ datasets/reagumark/
 python train.py --config configs/train_identity.json --data-root /path/to/dataset
 ```
 
-默认基础分辨率为 128 × 128，消息长度为 30 bit，训练尺度为 1× 到 2×，噪声层固定为
-`Identity`。每次运行会创建新的时间戳输出目录，保存配置、CSV 指标、预览图和最新权重。
+默认基础分辨率为 128 × 128，消息长度为 30 bit，训练尺度为 1× 到 2×。每次运行会创建新的
+时间戳输出目录，保存配置、CSV 指标、预览图和最新权重。
 
 ## 预训练测试
 
