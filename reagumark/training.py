@@ -298,7 +298,7 @@ def run(config: dict[str, Any]) -> Path:
     )
 
     model = EncoderDecoder(
-        image_height, image_width, message_length, str(model_config.get("noise", "identity"))
+        image_height, image_width, message_length, model_config.get("noise", "identity")
     ).to(device)
     discriminator = Discriminator().to(device)
     resume_encoder_decoder = training_config.get("resume_encoder_decoder")
@@ -315,7 +315,7 @@ def run(config: dict[str, Any]) -> Path:
     discriminator_scheduler = _scheduler(discriminator_optimizer, epochs)
     losses = LossComputer(training_config, device)
 
-    run_name = time.strftime("identity_%Y%m%d_%H%M%S")
+    run_name = time.strftime(f"{model.noise.name}_%Y%m%d_%H%M%S")
     output = Path(training_config.get("output_dir", "outputs")) / run_name
     (output / "checkpoints").mkdir(parents=True, exist_ok=False)
     (output / "previews").mkdir()
@@ -323,6 +323,7 @@ def run(config: dict[str, Any]) -> Path:
         json.dump(config, handle, indent=2, ensure_ascii=False)
 
     print(f"Device: {device}")
+    print(f"Noise: {model.noise.name}")
     print(f"Run directory: {output}")
     for epoch in range(1, epochs + 1):
         train_values = _train_epoch(
@@ -361,8 +362,8 @@ def run(config: dict[str, Any]) -> Path:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Train ReaguMark with Identity noise.")
-    parser.add_argument("--config", default="configs/train_identity.json")
+    parser = argparse.ArgumentParser(description="Train ReaguMark and validate decoded messages.")
+    parser.add_argument("--config", default="configs/train_mini.json")
     parser.add_argument("--data-root", help="Override data.root from the JSON configuration.")
     parser.add_argument("--output-dir", help="Override training.output_dir.")
     parser.add_argument("--device", help="Override device (for example: auto, cpu, cuda, cuda:0).")

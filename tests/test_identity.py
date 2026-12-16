@@ -12,7 +12,7 @@ class IdentityNoiseTests(unittest.TestCase):
         output = Identity()([encoded, cover])
         self.assertIs(output, encoded)
 
-    def test_pipeline_rejects_unreleased_noise(self):
+    def test_pipeline_rejects_unknown_noise(self):
         with self.assertRaises(ValueError):
             NoisePipeline("jpeg")
 

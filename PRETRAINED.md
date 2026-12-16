@@ -1,7 +1,7 @@
 # Released checkpoints
 
-Only the model parameters from the selected ReaguMark run are included. Generated images,
-cross-device photographs, logs, metrics, and the private distortion implementation are excluded.
+The original model files are unchanged. The [screen-camera layer](reagumark/screen_camera.py)
+has no learned parameters and uses the same checkpoints as the identity path.
 
 | File | Purpose | Size | SHA-256 |
 | --- | --- | ---: | --- |

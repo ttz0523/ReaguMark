@@ -1,4 +1,4 @@
-"""Evaluate the released encoder-decoder checkpoint with Identity noise."""
+"""Evaluate the released encoder-decoder checkpoint with the configured distortion."""
 
 from __future__ import annotations
 
@@ -47,10 +47,14 @@ def run(config: dict[str, Any]) -> dict[str, float]:
     output_images.mkdir(parents=True, exist_ok=True)
 
     model = EncoderDecoder(
-        image_height, image_width, message_length, str(config.get("noise", "identity"))
+        image_height, image_width, message_length, config.get("noise", "identity")
     ).to(device)
     load_weights(model, config["checkpoint"], device=device, strict=True)
     model.eval()
+    print(f"Device: {device} | Noise: {model.noise.name}")
+    output_noised = output_path / "noised"
+    if model.noise.name != "identity":
+        output_noised.mkdir(parents=True, exist_ok=True)
 
     rows: list[dict[str, Any]] = []
     for image_path in tqdm(list_images(input_path), desc="evaluate"):
@@ -76,6 +80,8 @@ def run(config: dict[str, Any]) -> dict[str, float]:
         }
         rows.append(row)
         save_image(watermarked_for_metrics.squeeze(0).cpu(), output_images / f"{image_path.stem}.png")
+        if model.noise.name != "identity":
+            save_image(noised[0].clamp(0, 1).cpu(), output_noised / f"{image_path.stem}.png")
 
     summary = {
         metric: float(np.mean([row[metric] for row in rows]))
@@ -94,7 +100,7 @@ def run(config: dict[str, Any]) -> dict[str, float]:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Evaluate the released ReaguMark checkpoint.")
-    parser.add_argument("--config", default="configs/evaluate_pretrained.json")
+    parser.add_argument("--config", default="configs/evaluate_mini.json")
     parser.add_argument("--input", help="Override the input image directory.")
     parser.add_argument("--output", help="Override the evaluation output directory.")
     parser.add_argument("--checkpoint", help="Override the encoder-decoder checkpoint.")

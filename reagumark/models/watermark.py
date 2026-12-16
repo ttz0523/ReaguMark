@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 import torch
 import torch.nn.functional as F
 from torch import nn
@@ -60,7 +62,7 @@ class EncoderDecoder(nn.Module):
         image_height: int = 128,
         image_width: int = 128,
         message_length: int = 30,
-        noise: str = "identity",
+        noise: str | dict[str, Any] = "identity",
     ) -> None:
         super().__init__()
         self.encoder = Encoder(image_height, image_width, message_length)

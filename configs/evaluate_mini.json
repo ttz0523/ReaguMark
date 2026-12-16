@@ -1,0 +1,17 @@
+{
+  "seed": 42,
+  "device": "auto",
+  "input": "datasets_mini/test",
+  "output": "outputs/evaluation_mini",
+  "checkpoint": "pretrained/EC.pth",
+  "image_height": 128,
+  "image_width": 128,
+  "message_length": 30,
+  "strength": 1.0,
+  "query_chunk_size": 8192,
+  "noise": {
+    "name": "screen_camera",
+    "style_source": "datasets_mini/style_stats.json",
+    "moire_dir": "datasets_mini/moire"
+  }
+}

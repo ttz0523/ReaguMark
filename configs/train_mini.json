@@ -1,0 +1,39 @@
+{
+  "seed": 42,
+  "device": "auto",
+  "data": {
+    "root": "datasets_mini",
+    "train_subdir": "train",
+    "validation_subdir": "validation",
+    "num_workers": 0
+  },
+  "model": {
+    "image_height": 128,
+    "image_width": 128,
+    "message_length": 30,
+    "scale_min": 1.0,
+    "scale_max": 1.25,
+    "validation_height": 160,
+    "validation_width": 160,
+    "noise": {
+      "name": "screen_camera",
+      "style_source": "datasets_mini/style_stats.json",
+      "moire_dir": "datasets_mini/moire"
+    }
+  },
+  "training": {
+    "epochs": 1,
+    "batch_size": 1,
+    "learning_rate": 0.0001,
+    "output_dir": "outputs",
+    "resume_encoder_decoder": "pretrained/EC.pth",
+    "resume_discriminator": "pretrained/D.pth",
+    "validation_max_images": 2,
+    "preview_images": 2,
+    "discriminator_weight": 0.0001,
+    "image_mse_weight": 1.0,
+    "image_msssim_weight": 1.0,
+    "image_lpips_weight": 0.0,
+    "message_weight": 10.0
+  }
+}

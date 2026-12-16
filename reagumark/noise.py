@@ -1,15 +1,14 @@
-"""Noise layers exposed by the public release.
-
-The research distortion pipeline is intentionally not part of this repository.
-Identity is the only supported layer and is the default for training and evaluation.
-"""
+"""Distortion selection for both training and evaluation."""
 
 from __future__ import annotations
 
 from collections.abc import Sequence
+from typing import Any
 
 import torch
 from torch import nn
+
+from .screen_camera import ScreenShootingAdianAdder
 
 
 class Identity(nn.Module):
@@ -25,16 +24,25 @@ class Identity(nn.Module):
 
 
 class NoisePipeline(nn.Module):
-    """Validated public noise pipeline containing only :class:`Identity`."""
+    """Select a layer by name or by a JSON object with a name and layer options."""
 
-    def __init__(self, name: str = "identity") -> None:
+    def __init__(self, name: str | dict[str, Any] = "identity") -> None:
         super().__init__()
-        normalized = name.strip().lower()
-        if normalized not in {"identity", "identity()"}:
-            raise ValueError(
-                f"Unsupported noise layer {name!r}. This release only provides 'identity'."
-            )
-        self.noise = Identity()
+        options = dict(name) if isinstance(name, dict) else {"name": name}
+        layer = options.pop("name", None)
+        if not isinstance(layer, str):
+            raise TypeError("Noise configuration requires a string 'name'.")
+        normalized = layer.strip().lower()
+        if normalized in {"identity", "identity()"}:
+            if options:
+                raise ValueError("Identity takes no noise options.")
+            self.name = "identity"
+            self.noise = Identity()
+        elif normalized == "screen_camera":
+            self.name = "screen_camera"
+            self.noise = ScreenShootingAdianAdder(**options)
+        else:
+            raise ValueError(f"Unknown noise layer {layer!r}. Use 'identity' or 'screen_camera'.")
 
-    def forward(self, image_and_cover: Sequence[torch.Tensor]) -> torch.Tensor:
+    def forward(self, image_and_cover: torch.Tensor | Sequence[torch.Tensor]) -> torch.Tensor:
         return self.noise(image_and_cover)
